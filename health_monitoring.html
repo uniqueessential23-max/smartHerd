@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SmartHerd - Health Monitoring</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-highest": "#e2e3dc",
+                    "primary": "#154212",
+                    "on-secondary-fixed-variant": "#653d1e",
+                    "on-surface": "#191c18",
+                    "surface-container-low": "#f3f4ed",
+                    "on-secondary-container": "#794e2e",
+                    "surface-tint": "#3b6934",
+                    "outline-variant": "#c2c9bb",
+                    "tertiary-container": "#6a4b0d",
+                    "on-tertiary-fixed": "#271900",
+                    "inverse-surface": "#2e312c",
+                    "on-secondary-fixed": "#301400",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-variant": "#e2e3dc",
+                    "background": "#f9faf2",
+                    "on-tertiary-fixed-variant": "#5f4103",
+                    "error": "#ba1a1a",
+                    "surface-bright": "#f9faf2",
+                    "surface-container-high": "#e7e9e1",
+                    "on-error-container": "#93000a",
+                    "outline": "#72796e",
+                    "on-primary": "#ffffff",
+                    "inverse-primary": "#a1d494",
+                    "inverse-on-surface": "#f0f1ea",
+                    "on-tertiary-container": "#e8bc75",
+                    "surface-container": "#edefe7",
+                    "on-primary-fixed": "#002201",
+                    "tertiary": "#4e3500",
+                    "tertiary-fixed-dim": "#ebc078",
+                    "surface-dim": "#d9dbd3",
+                    "on-primary-fixed-variant": "#23501e",
+                    "secondary-fixed-dim": "#f4bb92",
+                    "on-error": "#ffffff",
+                    "secondary": "#805533",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "surface": "#f9faf2",
+                    "on-surface-variant": "#42493e",
+                    "secondary-container": "#fdc39a",
+                    "primary-container": "#2d5a27",
+                    "on-primary-container": "#9dd090",
+                    "error-container": "#ffdad6",
+                    "primary-fixed": "#bcf0ae",
+                    "secondary-fixed": "#ffdcc5",
+                    "tertiary-fixed": "#ffdeab",
+                    "on-background": "#191c18",
+                    "primary-fixed-dim": "#a1d494"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "4px",
+                    "xs": "4px",
+                    "margin-tablet": "32px",
+                    "lg": "24px",
+                    "gutter": "16px",
+                    "margin-mobile": "16px",
+                    "md": "16px",
+                    "xl": "40px",
+                    "sm": "8px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Work Sans"],
+                    "body-md": ["Work Sans"],
+                    "h2": ["Manrope"],
+                    "h1": ["Manrope"],
+                    "label-md": ["Work Sans"],
+                    "label-sm": ["Work Sans"],
+                    "h3": ["Manrope"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "h2": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "h1": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "h3": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { background-color: #F9F6F0; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 bg-[#F9F6F0] dark:bg-stone-950 border-b border-stone-200 dark:border-stone-800 flex justify-between items-center px-4 h-16">
+<div class="flex items-center gap-3">
+<button class="p-2 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 rounded-full transition-colors duration-200 active:scale-95">
+<span class="material-symbols-outlined text-green-800 dark:text-green-500" data-icon="menu">menu</span>
+</button>
+<h1 class="font-manrope font-bold text-lg text-green-800 dark:text-green-500">Health Monitoring</h1>
+</div>
+<div class="flex items-center">
+<button class="p-2 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 rounded-full transition-colors duration-200 active:scale-95">
+<span class="material-symbols-outlined text-green-800 dark:text-green-500" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<main class="pt-20 pb-28 px-4 max-w-2xl mx-auto space-y-6">
+<!-- AI Detection Hero Card -->
+<section class="relative overflow-hidden bg-primary-container rounded-xl p-6 text-on-primary-container shadow-sm">
+<div class="relative z-10 flex items-start gap-4">
+<div class="bg-primary p-3 rounded-full">
+<span class="material-symbols-outlined text-white" data-icon="clinical_notes">clinical_notes</span>
+</div>
+<div>
+<h2 class="font-h3 text-on-primary-container mb-1">AI Health Intelligence</h2>
+<p class="font-body-md opacity-90">Early signs of Mastitis detected in Herd Section B</p>
+<div class="mt-4 flex items-center gap-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-error text-on-error">High Priority</span>
+<span class="text-xs font-medium opacity-70 italic">Updated 14 mins ago</span>
+</div>
+</div>
+</div>
+<!-- Abstract background shape -->
+<div class="absolute top-0 right-0 -mr-12 -mt-12 w-48 h-48 bg-primary/20 rounded-full blur-3xl"></div>
+</section>
+<!-- Form: Log Symptoms -->
+<section class="bg-white rounded-xl border border-secondary/10 shadow-sm p-6">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary" data-icon="edit_note">edit_note</span>
+<h3 class="font-h3 text-on-surface">Log Health Symptoms</h3>
+</div>
+<form class="space-y-6">
+<div class="space-y-2">
+<label class="font-label-md text-on-surface-variant block">Cow Identification ID</label>
+<div class="relative">
+<select class="w-full bg-surface-container-lowest border-outline-variant rounded-lg p-4 appearance-none focus:ring-2 focus:ring-primary focus:border-primary">
+<option>Select Cow ID...</option>
+<option>CH-402 (Dairy)</option>
+<option>CH-405 (Dairy)</option>
+<option>CH-512 (Beef)</option>
+</select>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none">
+<span class="material-symbols-outlined text-outline" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+</div>
+<div class="space-y-3">
+<label class="font-label-md text-on-surface-variant block">Observed Symptoms</label>
+<div class="grid grid-cols-1 gap-3">
+<label class="flex items-center p-4 rounded-lg bg-surface-container-low border border-transparent hover:border-outline cursor-pointer transition-all">
+<input class="w-6 h-6 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span class="ml-4 font-body-md">Cough</span>
+</label>
+<label class="flex items-center p-4 rounded-lg bg-surface-container-low border border-transparent hover:border-outline cursor-pointer transition-all">
+<input class="w-6 h-6 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span class="ml-4 font-body-md">Fever</span>
+</label>
+<label class="flex items-center p-4 rounded-lg bg-surface-container-low border border-transparent hover:border-outline cursor-pointer transition-all">
+<input class="w-6 h-6 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span class="ml-4 font-body-md">Low Appetite</span>
+</label>
+</div>
+</div>
+<button class="w-full h-14 bg-primary text-on-primary font-label-md rounded-xl active:scale-[0.98] transition-transform" type="submit">
+                    Submit Observation Log
+                </button>
+</form>
+</section>
+<!-- Vet Visit Schedule -->
+<section class="space-y-4">
+<h3 class="font-h3 text-on-surface px-1">Upcoming Appointments</h3>
+<div class="bg-white rounded-xl border border-secondary/10 shadow-sm overflow-hidden">
+<div class="flex items-center p-4 gap-4 border-l-4 border-tertiary">
+<div class="bg-tertiary-fixed h-12 w-12 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary-fixed" data-icon="event">event</span>
+</div>
+<div class="flex-1">
+<p class="font-label-md text-on-tertiary-fixed">Upcoming: Dr. Smith</p>
+<p class="font-body-md text-on-surface-variant">Friday, 10 AM</p>
+</div>
+<button class="p-2 text-outline hover:text-primary">
+<span class="material-symbols-outlined" data-icon="arrow_forward_ios">arrow_forward_ios</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Call Vet Button -->
+<section class="pt-4">
+<a class="flex items-center justify-center gap-3 w-full h-[72px] bg-white border-2 border-secondary rounded-2xl text-secondary font-h3 active:scale-95 transition-all shadow-md" href="tel:5550123">
+<span class="material-symbols-outlined" data-icon="call">call</span>
+                Call Local Vet
+            </a>
+</section>
+<!-- Image Prompt Display (Contextual Decoration) -->
+<section class="mt-8">
+<div class="rounded-2xl overflow-hidden aspect-video shadow-lg relative group">
+<img alt="Smart Herd Health" class="w-full h-full object-cover" data-alt="A high-resolution, cinematic photograph of a healthy Jersey cow standing in a lush green pasture during a soft golden hour sunset. The image uses a shallow depth of field to focus on the cow's calm expression, reflecting a professional agricultural management aesthetic. The color palette is rich with earthy greens and warm ambers, evoking a sense of reliable stewardship and modern, high-tech ranching efficiency." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSURFx_ETzxy4Trk27iN-zB60MUJJbBz5nNxLp7X8gKIXCt3lIaTRA_99nWm3DLZqGA1cE0na_j4LE9YVLxWOACV2tS1dZgOKzZwfGZXR-Ws_JL5ba19nXbnHOAvgiCnLOwFnlorswarusDlU0F22_NRoulQ_T7_LkFt9lednK9v2jAGuFxkFLrELELZavfgNNyCUW8j1EE6jBtCN2Ov9JLDW16AGuErDCwg3qsPXnXGx18S-jet0wznkrv9-65w2eZR9dp1TJ4XQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6">
+<p class="text-white font-body-md italic opacity-90">Healthy cattle are productive cattle.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 bg-white dark:bg-stone-900 border-t border-stone-200 dark:border-stone-800 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+<a class="flex flex-col items-center justify-center text-stone-500 dark:text-stone-400 px-3 py-1 hover:text-green-700 dark:hover:text-green-300 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-manrope text-[10px] font-semibold uppercase tracking-wider">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-500 dark:text-stone-400 px-3 py-1 hover:text-green-700 dark:hover:text-green-300 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="pets">pets</span>
+<span class="font-manrope text-[10px] font-semibold uppercase tracking-wider">Herd</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-500 dark:text-stone-400 px-3 py-1 hover:text-green-700 dark:hover:text-green-300 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span class="font-manrope text-[10px] font-semibold uppercase tracking-wider">Map</span>
+</a>
+<!-- ACTIVE TAB: Alerts -->
+<a class="flex flex-col items-center justify-center text-green-800 dark:text-green-400 bg-green-50 dark:bg-green-900/30 rounded-xl px-3 py-1 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="notifications_active" style="font-variation-settings: 'FILL' 1;">notifications_active</span>
+<span class="font-manrope text-[10px] font-semibold uppercase tracking-wider">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-500 dark:text-stone-400 px-3 py-1 hover:text-green-700 dark:hover:text-green-300 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-manrope text-[10px] font-semibold uppercase tracking-wider">Profile</span>
+</a>
+</nav>
+</body></html>

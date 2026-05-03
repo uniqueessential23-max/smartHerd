@@ -1,0 +1,76 @@
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+body {
+    background-color: #f9faf2;
+    overflow-x: hidden;
+}
+
+.chart-gradient {
+    background: linear-gradient(180deg, rgba(21, 66, 18, 0.1) 0%, rgba(21, 66, 18, 0) 100%);
+}
+
+#screen-content.fade-in {
+    opacity: 1;
+}
+
+#screen-content.fade-out {
+    opacity: 0;
+}
+
+/* Custom Nav Active State */
+.nav-item.active {
+    color: #154212; /* primary */
+    background-color: rgba(188, 240, 174, 0.2); /* primary-fixed at low opacity */
+    border-radius: 0.75rem;
+}
+
+.nav-item.active span.material-symbols-outlined {
+    font-variation-settings: 'FILL' 1;
+}
+
+/* Timeline line for Cow Profile */
+.timeline-line::before {
+    content: '';
+    position: absolute;
+    left: 11px;
+    top: 24px;
+    bottom: 0;
+    width: 2px;
+    background-color: #ffdcc5; /* secondary-fixed */
+}
+
+/* Map specific */
+.map-container {
+    height: calc(100vh - 64px - 80px);
+    position: relative;
+    overflow: hidden;
+}
+
+.glass-overlay {
+    background: rgba(249, 250, 242, 0.85);
+    backdrop-filter: blur(12px);
+}
+
+.cow-marker {
+    transition: all 0.3s ease;
+}
+
+.virtual-fence {
+    stroke-dasharray: 8;
+}
+
+/* AI Detection decoration */
+.ai-hero-blur {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin-right: -3rem;
+    margin-top: -3rem;
+    width: 12rem;
+    height: 12rem;
+    background-color: rgba(21, 66, 18, 0.2);
+    border-radius: 9999px;
+    filter: blur(48px);
+}

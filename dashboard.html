@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SmartHerd - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#e2e3dc",
+                        "primary": "#154212",
+                        "on-secondary-fixed-variant": "#653d1e",
+                        "on-surface": "#191c18",
+                        "surface-container-low": "#f3f4ed",
+                        "on-secondary-container": "#794e2e",
+                        "surface-tint": "#3b6934",
+                        "outline-variant": "#c2c9bb",
+                        "tertiary-container": "#6a4b0d",
+                        "on-tertiary-fixed": "#271900",
+                        "inverse-surface": "#2e312c",
+                        "on-secondary-fixed": "#301400",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#e2e3dc",
+                        "background": "#f9faf2",
+                        "on-tertiary-fixed-variant": "#5f4103",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#f9faf2",
+                        "surface-container-high": "#e7e9e1",
+                        "on-error-container": "#93000a",
+                        "outline": "#72796e",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#a1d494",
+                        "inverse-on-surface": "#f0f1ea",
+                        "on-tertiary-container": "#e8bc75",
+                        "surface-container": "#edefe7",
+                        "on-primary-fixed": "#002201",
+                        "tertiary": "#4e3500",
+                        "tertiary-fixed-dim": "#ebc078",
+                        "surface-dim": "#d9dbd3",
+                        "on-primary-fixed-variant": "#23501e",
+                        "secondary-fixed-dim": "#f4bb92",
+                        "on-error": "#ffffff",
+                        "secondary": "#805533",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface": "#f9faf2",
+                        "on-surface-variant": "#42493e",
+                        "secondary-container": "#fdc39a",
+                        "primary-container": "#2d5a27",
+                        "on-primary-container": "#9dd090",
+                        "error-container": "#ffdad6",
+                        "primary-fixed": "#bcf0ae",
+                        "secondary-fixed": "#ffdcc5",
+                        "tertiary-fixed": "#ffdeab",
+                        "on-background": "#191c18",
+                        "primary-fixed-dim": "#a1d494"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Work Sans"],
+                        "body-md": ["Work Sans"],
+                        "h2": ["Manrope"],
+                        "h1": ["Manrope"],
+                        "label-md": ["Work Sans"],
+                        "label-sm": ["Work Sans"],
+                        "h3": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "h2": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "h1": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "h3": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f9faf2;
+        }
+        .chart-gradient {
+            background: linear-gradient(180deg, rgba(21, 66, 18, 0.1) 0%, rgba(21, 66, 18, 0) 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 right-0 z-40 bg-[#F9F6F0] h-16 border-b border-stone-200 flex justify-between items-center px-4">
+<div class="flex items-center gap-3">
+<button class="material-symbols-outlined text-green-800 p-2 hover:bg-stone-200/50 rounded-full transition-colors duration-200 active:scale-95">menu</button>
+<h1 class="text-green-800 font-manrope font-extrabold tracking-tight text-lg">SmartHerd</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="material-symbols-outlined text-green-800 p-2 hover:bg-stone-200/50 rounded-full transition-colors duration-200 active:scale-95">notifications</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="A professional close-up portrait of a modern livestock manager wearing a clean canvas utility jacket. The background is a soft-focus agricultural setting with warm afternoon sunlight filtering through. The visual style is high-end corporate photography, clean and bright, maintaining the organic and tactile brand identity of SmartHerd." src="assets/manager.jpg"/>
+</div>
+</div>
+</header>
+<main class="pt-20 pb-28 px-4 max-w-7xl mx-auto space-y-6">
+<!-- Overview Bento Grid -->
+<section class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-secondary/10 shadow-sm flex flex-col justify-between">
+<span class="font-label-sm text-on-surface-variant">Total Cows</span>
+<div class="flex items-baseline gap-1 mt-2">
+<span class="font-h2 text-primary">152</span>
+<span class="font-label-sm text-primary/60">units</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-secondary/10 shadow-sm flex flex-col justify-between">
+<span class="font-label-sm text-on-surface-variant">Healthy</span>
+<div class="flex items-baseline gap-1 mt-2">
+<span class="font-h2 text-primary">145</span>
+<span class="material-symbols-outlined text-primary text-[16px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<div class="bg-error-container p-4 rounded-xl border border-error/10 shadow-sm flex flex-col justify-between">
+<span class="font-label-sm text-on-error-container">Sick</span>
+<div class="flex items-baseline gap-1 mt-2">
+<span class="font-h2 text-error">7</span>
+<span class="material-symbols-outlined text-error text-[16px]" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-secondary/10 shadow-sm flex flex-col justify-between">
+<span class="font-label-sm text-on-surface-variant">Pregnant</span>
+<div class="flex items-baseline gap-1 mt-2">
+<span class="font-h2 text-on-secondary-container">12</span>
+<span class="material-symbols-outlined text-on-secondary-container text-[16px]" style="font-variation-settings: 'FILL' 1;">child_care</span>
+</div>
+</div>
+</section>
+<!-- Health Trend Chart Card -->
+<section class="bg-surface-container-lowest p-6 rounded-xl border border-secondary/10 shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-h3 text-on-surface">Health Trend</h3>
+<div class="flex items-center gap-2 px-3 py-1 bg-surface-container-low rounded-full">
+<span class="font-label-sm text-on-surface-variant">Last 7 Days</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</div>
+</div>
+<div class="h-48 w-full relative">
+<!-- Simple SVG Line Chart -->
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 400 100">
+<path d="M0,80 Q50,75 100,60 T200,40 T300,30 T400,20" fill="none" stroke="#154212" stroke-width="3"></path>
+<path class="chart-gradient" d="M0,80 Q50,75 100,60 T200,40 T300,30 T400,20 V100 H0 Z" fill="url(#grad1)"></path>
+<circle cx="400" cy="20" fill="#154212" r="4"></circle>
+</svg>
+<div class="flex justify-between mt-4 font-label-sm text-on-surface-variant">
+<span>Mon</span>
+<span>Tue</span>
+<span>Wed</span>
+<span>Thu</span>
+<span>Fri</span>
+<span>Sat</span>
+<span>Sun</span>
+</div>
+</div>
+</section>
+<!-- Quick Actions -->
+<section class="space-y-3">
+<h3 class="font-h3 text-on-surface px-1">Quick Actions</h3>
+<div class="grid grid-cols-3 gap-3">
+<button class="flex flex-col items-center justify-center gap-2 p-4 bg-primary text-on-primary rounded-2xl shadow-md transition-transform active:scale-95 h-32">
+<span class="material-symbols-outlined text-3xl">add_circle</span>
+<span class="font-label-md">Add Cow</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-2 p-4 bg-surface-container-highest text-primary rounded-2xl border border-primary/10 transition-transform active:scale-95 h-32">
+<span class="material-symbols-outlined text-3xl">medical_services</span>
+<span class="font-label-md text-center">Log Health</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-2 p-4 bg-surface-container-highest text-primary rounded-2xl border border-primary/10 transition-transform active:scale-95 h-32">
+<span class="material-symbols-outlined text-3xl">location_on</span>
+<span class="font-label-md text-center">Track Map</span>
+</button>
+</div>
+</section>
+<!-- Recent Alerts -->
+<section class="space-y-3">
+<div class="flex justify-between items-center px-1">
+<h3 class="font-h3 text-on-surface">Recent Alerts</h3>
+<span class="font-label-md text-primary">View All</span>
+</div>
+<div class="space-y-3">
+<!-- Alert Card -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border-l-4 border-l-error border border-secondary/10 shadow-sm flex items-start gap-4">
+<div class="w-12 h-12 bg-error-container rounded-lg flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-error">fence</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h4 class="font-body-md font-semibold text-on-surface">Cow #402 missing</h4>
+<span class="font-label-sm text-on-surface-variant">2m ago</span>
+</div>
+<p class="font-body-md text-on-surface-variant mt-1">Exited north boundary pasture. Immediate recovery required.</p>
+<div class="flex gap-2 mt-3">
+<span class="bg-error/10 text-error px-2 py-0.5 rounded font-label-sm uppercase tracking-wider">Critical</span>
+<span class="bg-surface-container-low text-on-surface-variant px-2 py-0.5 rounded font-label-sm">Tag ID: 402</span>
+</div>
+</div>
+</div>
+<!-- Secondary Alert -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border-l-4 border-l-on-secondary-fixed-variant border border-secondary/10 shadow-sm flex items-start gap-4 opacity-80">
+<div class="w-12 h-12 bg-secondary-fixed rounded-lg flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-on-secondary-container">vaccines</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h4 class="font-body-md font-semibold text-on-surface">Vaccination Due</h4>
+<span class="font-label-sm text-on-surface-variant">1h ago</span>
+</div>
+<p class="font-body-md text-on-surface-variant mt-1">Herd Section B requires scheduled Bovine Rhinotracheitis dose.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed right-6 bottom-24 w-14 h-14 bg-primary text-on-primary rounded-full shadow-xl flex items-center justify-center z-50 transition-transform hover:scale-110 active:scale-90">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 bg-white border-t border-stone-200 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+<!-- Home (Active) -->
+<a class="flex flex-col items-center justify-center text-green-800 bg-green-50 rounded-xl px-3 py-1 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-manrope text-[10px] font-semibold uppercase tracking-wider mt-1">Home</span>
+</a>
+<!-- Herd -->
+<a class="flex flex-col items-center justify-center text-stone-500 px-3 py-1 hover:text-green-700 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">pets</span>
+<span class="font-manrope text-[10px] font-semibold uppercase tracking-wider mt-1">Herd</span>
+</a>
+<!-- Map -->
+<a class="flex flex-col items-center justify-center text-stone-500 px-3 py-1 hover:text-green-700 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">map</span>
+<span class="font-manrope text-[10px] font-semibold uppercase tracking-wider mt-1">Map</span>
+</a>
+<!-- Alerts -->
+<a class="flex flex-col items-center justify-center text-stone-500 px-3 py-1 hover:text-green-700 active:scale-90 transition-transform duration-150 relative" href="#">
+<span class="material-symbols-outlined">notifications_active</span>
+<span class="font-manrope text-[10px] font-semibold uppercase tracking-wider mt-1">Alerts</span>
+<div class="absolute top-1 right-2 w-2 h-2 bg-error rounded-full"></div>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-stone-500 px-3 py-1 hover:text-green-700 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-manrope text-[10px] font-semibold uppercase tracking-wider mt-1">Profile</span>
+</a>
+</nav>
+</body></html>
